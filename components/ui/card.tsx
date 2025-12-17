@@ -8,7 +8,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'border-4 border-black bg-card text-card-foreground shadow-brutal-lg transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-brutal-xl',
+      'border-4 border-black bg-card text-card-foreground shadow-brutal-lg transition-all duration-300 ease-out hover:translate-x-[-3px] hover:translate-y-[-3px] hover:shadow-brutal-xl hover:scale-[1.01]',
       className
     )}
     {...props}

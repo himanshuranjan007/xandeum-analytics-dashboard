@@ -60,10 +60,21 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    /* Smooth scrolling and transitions */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html {
     scroll-behavior: smooth;
+    /* Smooth page transitions */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Smooth transitions for all interactive elements */
+  * {
+    transition-property: transform, box-shadow, border-color, background-color, color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
@@ -72,23 +83,29 @@
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* Neobrutalism button */
+  /* Neobrutalism button - Smooth and polished */
   .btn-brutal {
     @apply border-3 border-black font-bold uppercase tracking-wide shadow-brutal 
-           transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm
-           active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+           transition-all duration-300 ease-out
+           hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm hover:scale-[1.02]
+           active:translate-x-[4px] active:translate-y-[4px] active:shadow-none active:scale-[0.98]
+           focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-xandeum-orange focus-visible:ring-offset-2;
   }
 
-  /* Neobrutalism card */
+  /* Neobrutalism card - Smooth hover with subtle lift */
   .card-brutal {
     @apply border-4 border-black shadow-brutal-lg bg-white dark:bg-gray-900 
-           transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal;
+           transition-all duration-300 ease-out
+           hover:translate-x-[-3px] hover:translate-y-[-3px] hover:shadow-brutal-xl hover:scale-[1.01]
+           active:translate-x-[-1px] active:translate-y-[-1px] active:shadow-brutal-lg;
   }
 
-  /* Neobrutalism input */
+  /* Neobrutalism input - Smooth focus */
   .input-brutal {
-    @apply border-3 border-black shadow-brutal-sm focus:shadow-brutal 
-           transition-all focus:translate-x-[1px] focus:translate-y-[1px];
+    @apply border-3 border-black shadow-brutal-sm 
+           transition-all duration-200 ease-out
+           focus:shadow-brutal focus:translate-x-[1px] focus:translate-y-[1px] focus:scale-[1.01]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-xandeum-orange;
   }
 
   /* Custom scrollbar - Brutal style */
@@ -141,10 +158,96 @@
       linear-gradient(135deg, #fef3c7 0%, #fde047 25%, #fb923c 50%, #f97316 75%, #f43f5e 100%);
   }
 
-  /* Card hover - Bold effect */
+  /* Card hover - Smooth bold effect */
   .card-hover-brutal {
-    @apply transition-all duration-200 hover:translate-x-[-4px] hover:translate-y-[-4px] 
-           hover:shadow-brutal-xl border-4 border-black;
+    @apply transition-all duration-300 ease-out hover:translate-x-[-4px] hover:translate-y-[-4px] 
+           hover:shadow-brutal-xl hover:scale-[1.02] border-4 border-black;
+  }
+
+  /* Smooth page transitions */
+  .page-transition {
+    animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Subtle pulse animation */
+  .pulse-subtle {
+    animation: pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulseSubtle {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.95;
+      transform: scale(1.01);
+    }
+  }
+
+  /* Smooth loading skeleton */
+  .skeleton-brutal {
+    @apply bg-gray-200 dark:bg-gray-800 border-2 border-black;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-loading {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* Smooth shimmer effect */
+  .shimmer-brutal {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Smooth scale on hover */
+  .hover-scale {
+    @apply transition-transform duration-300 ease-out hover:scale-105;
+  }
+
+  /* Smooth rotate on hover */
+  .hover-rotate {
+    @apply transition-transform duration-500 ease-in-out hover:rotate-3;
+  }
+
+  /* Smooth border color transition */
+  .border-transition {
+    @apply transition-colors duration-300 ease-out;
   }
 
   /* Neon glow effect */
@@ -185,6 +288,77 @@
       opacity: 1;
       transform: translateY(0);
     }
+  }
+
+  /* Smooth fade in */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Smooth slide in from left */
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Smooth slide in from right */
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Smooth bounce (subtle) */
+  @keyframes bounceSubtle {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* Smooth rotate */
+  @keyframes rotateSmooth {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Utility classes for animations */
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.4s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.4s ease-out;
+  }
+
+  .animate-bounce-subtle {
+    animation: bounceSubtle 2s ease-in-out infinite;
   }
 
   /* Focus ring - Xandeum branded */

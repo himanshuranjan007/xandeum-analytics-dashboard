@@ -194,36 +194,76 @@ export default function DashboardPage() {
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
               className="flex flex-col justify-center"
             >
               {/* Branding */}
-              <div className="flex items-center gap-3 mb-6">
-                <Image src="/favicon.png" alt="Xandeum" width={48} height={48} className="border-4 border-black shadow-brutal" />
+              <motion.div 
+                className="flex items-center gap-3 mb-6"
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                <motion.div
+                  whileHover={{ scale: 1.05, rotate: -2 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Image src="/favicon.png" alt="Xandeum" width={48} height={48} className="border-4 border-black shadow-brutal transition-all duration-300" />
+                </motion.div>
                 <motion.div
                   className="flex items-center gap-2 px-4 py-2 bg-green-400 border-3 border-black shadow-brutal-sm"
                   animate={{ y: [-2, 2, -2] }}
-                  transition={{ repeat: Infinity, duration: 2 }}
+                  transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
+                  whileHover={{ scale: 1.05 }}
                 >
-                  <span className="w-3 h-3 bg-black animate-pulse" />
+                  <motion.span 
+                    className="w-3 h-3 bg-black"
+                    animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }}
+                    transition={{ repeat: Infinity, duration: 1.5 }}
+                  />
                   <span className="text-sm font-black uppercase tracking-wider text-black">LIVE</span>
                 </motion.div>
-              </div>
+              </motion.div>
 
               {/* Title */}
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter mb-6 leading-none">
-                <span className="inline-block bg-white dark:bg-black text-black dark:text-white px-4 py-2 border-4 border-black shadow-brutal-lg transform -rotate-1">
+              <motion.h1 
+                className="text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter mb-6 leading-none"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
+                <motion.span 
+                  className="inline-block bg-white dark:bg-black text-black dark:text-white px-4 py-2 border-4 border-black shadow-brutal-lg transform -rotate-1"
+                  whileHover={{ rotate: 0, scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
+                >
                   Xandeum
-                </span>
+                </motion.span>
                 <br />
-                <span className="inline-block bg-xandeum-orange text-black px-4 py-2 border-4 border-black shadow-brutal-orange transform rotate-1 mt-4">
+                <motion.span 
+                  className="inline-block bg-xandeum-orange text-black px-4 py-2 border-4 border-black shadow-brutal-orange transform rotate-1 mt-4"
+                  whileHover={{ rotate: 0, scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
+                >
                   pNodes
-                </span>
-              </h1>
+                </motion.span>
+              </motion.h1>
 
-              <p className="text-xl md:text-2xl font-bold text-black dark:text-white mb-8 max-w-lg uppercase tracking-wide">
-                Global decentralized storage network 🚀
-              </p>
+              <motion.p 
+                className="text-xl md:text-2xl font-bold text-black dark:text-white mb-8 max-w-lg uppercase tracking-wide"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+              >
+                Global decentralized storage network{' '}
+                <motion.span
+                  animate={{ rotate: [0, 10, -10, 0] }}
+                  transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
+                  className="inline-block"
+                >
+                  🚀
+                </motion.span>
+              </motion.p>
 
               {/* Buttons */}
               <div className="flex flex-wrap items-center gap-4 mb-10">
@@ -242,38 +282,65 @@ export default function DashboardPage() {
               </div>
 
               {/* Stats Row - Neobrutalism Cards */}
-              <div className="flex flex-wrap items-center gap-4">
+              <motion.div 
+                className="flex flex-wrap items-center gap-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+              >
                 <motion.div 
                   className="p-4 bg-white dark:bg-gray-900 border-4 border-black shadow-brutal"
-                  whileHover={{ y: -4, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+                  whileHover={{ y: -4, scale: 1.02, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+                  transition={{ duration: 0.2 }}
                 >
-                  <p className="text-4xl font-black text-black dark:text-white">{totalNodes}</p>
+                  <motion.p 
+                    className="text-4xl font-black text-black dark:text-white"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.8, type: "spring" }}
+                  >
+                    {totalNodes}
+                  </motion.p>
                   <p className="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">Total Nodes</p>
                 </motion.div>
                 <motion.div 
                   className="p-4 bg-green-400 border-4 border-black shadow-brutal-green"
-                  whileHover={{ y: -4, boxShadow: "8px 8px 0px 0px #22c55e" }}
+                  whileHover={{ y: -4, scale: 1.02, boxShadow: "8px 8px 0px 0px #22c55e" }}
+                  transition={{ duration: 0.2 }}
                 >
-                  <p className="text-4xl font-black text-black">{onlineNodes}</p>
+                  <motion.p 
+                    className="text-4xl font-black text-black"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.9, type: "spring" }}
+                  >
+                    {onlineNodes}
+                  </motion.p>
                   <p className="text-xs font-bold uppercase tracking-wider text-black/70">Online</p>
                 </motion.div>
                 <motion.div 
                   className="p-4 bg-xandeum-orange border-4 border-black shadow-brutal-orange"
-                  whileHover={{ y: -4, boxShadow: "8px 8px 0px 0px #F3771F" }}
+                  whileHover={{ y: -4, scale: 1.02, boxShadow: "8px 8px 0px 0px #F3771F" }}
+                  transition={{ duration: 0.2 }}
                 >
-                  <p className="text-4xl font-black text-black">
+                  <motion.p 
+                    className="text-4xl font-black text-black"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.5, delay: 1.0, type: "spring" }}
+                  >
                     {totalNodes > 0 ? Math.round((onlineNodes / totalNodes) * 100) : 0}%
-                  </p>
+                  </motion.p>
                   <p className="text-xs font-bold uppercase tracking-wider text-black/70">Uptime</p>
                 </motion.div>
-              </div>
+              </motion.div>
             </motion.div>
 
             {/* RIGHT COLUMN - Map */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ opacity: 0, x: 30, scale: 0.95 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.4, 0, 0.2, 1] }}
               className="flex items-center justify-center"
             >
               <div className="relative w-full max-w-[500px] aspect-square border-4 border-black shadow-brutal-xl bg-white dark:bg-black overflow-hidden">
@@ -319,12 +386,20 @@ export default function DashboardPage() {
           {/* Scroll indicator - Neobrutalism style */}
           <motion.div
             className="absolute bottom-8 left-1/2 -translate-x-1/2"
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, y: [0, 10, 0] }}
+            transition={{ 
+              opacity: { duration: 0.5, delay: 1 },
+              y: { repeat: Infinity, duration: 2, ease: 'easeInOut' }
+            }}
           >
-            <div className="p-3 bg-yellow-300 border-3 border-black shadow-brutal">
+            <motion.div 
+              className="p-3 bg-yellow-300 border-3 border-black shadow-brutal cursor-pointer"
+              whileHover={{ scale: 1.1, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+            >
               <ChevronDown className="h-6 w-6 text-black" />
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -722,24 +797,34 @@ export default function DashboardPage() {
         >
           <Link href="/nodes">
             <motion.div
-              whileHover={{ y: -8, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+              whileHover={{ y: -8, scale: 1.02, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+              whileTap={{ y: -4, scale: 0.98 }}
+              transition={{ duration: 0.3 }}
               className="cursor-pointer h-full"
             >
               <Card className="bg-xandeum-orange h-full">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="p-4 bg-black border-3 border-white shadow-brutal">
+                    <motion.div 
+                      className="p-4 bg-black border-3 border-white shadow-brutal"
+                      whileHover={{ rotate: 5, scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    >
                       <Server className="h-8 w-8 text-white" />
-                    </div>
+                    </motion.div>
                     <div className="flex-1">
                       <h3 className="text-xl font-black uppercase mb-2 text-black">View All Nodes</h3>
                       <p className="text-sm font-bold text-black/70 mb-4">
                         Browse the complete list with filtering and search
                       </p>
-                      <span className="text-black text-sm font-black uppercase flex items-center">
+                      <motion.span 
+                        className="text-black text-sm font-black uppercase flex items-center"
+                        whileHover={{ x: 4 }}
+                        transition={{ duration: 0.2 }}
+                      >
                         Explore nodes
                         <ArrowRight className="ml-2 h-5 w-5" />
-                      </span>
+                      </motion.span>
                     </div>
                   </div>
                 </CardContent>
@@ -749,24 +834,34 @@ export default function DashboardPage() {
 
           <Link href="/compare">
             <motion.div
-              whileHover={{ y: -8, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+              whileHover={{ y: -8, scale: 1.02, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+              whileTap={{ y: -4, scale: 0.98 }}
+              transition={{ duration: 0.3 }}
               className="cursor-pointer h-full"
             >
               <Card className="bg-xandeum-purple h-full">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="p-4 bg-black border-3 border-white shadow-brutal">
+                    <motion.div 
+                      className="p-4 bg-black border-3 border-white shadow-brutal"
+                      whileHover={{ rotate: -5, scale: 1.1 }}
+                      transition={{ duration: 0.2 }}
+                    >
                       <Activity className="h-8 w-8 text-white" />
-                    </div>
+                    </motion.div>
                     <div className="flex-1">
                       <h3 className="text-xl font-black uppercase mb-2 text-white">Compare Nodes</h3>
                       <p className="text-sm font-bold text-white/80 mb-4">
                         Compare performance metrics side by side
                       </p>
-                      <span className="text-white text-sm font-black uppercase flex items-center">
+                      <motion.span 
+                        className="text-white text-sm font-black uppercase flex items-center"
+                        whileHover={{ x: 4 }}
+                        transition={{ duration: 0.2 }}
+                      >
                         Start comparing
                         <ArrowRight className="ml-2 h-5 w-5" />
-                      </span>
+                      </motion.span>
                     </div>
                   </div>
                 </CardContent>
@@ -780,24 +875,34 @@ export default function DashboardPage() {
             rel="noopener noreferrer"
           >
             <motion.div
-              whileHover={{ y: -8, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+              whileHover={{ y: -8, scale: 1.02, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+              whileTap={{ y: -4, scale: 0.98 }}
+              transition={{ duration: 0.3 }}
               className="cursor-pointer h-full"
             >
               <Card className="bg-green-400 h-full">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="p-4 bg-black border-3 border-white shadow-brutal">
+                    <motion.div 
+                      className="p-4 bg-black border-3 border-white shadow-brutal"
+                      whileHover={{ rotate: [0, 10, -10, 0], scale: 1.1 }}
+                      transition={{ duration: 0.5 }}
+                    >
                       <Zap className="h-8 w-8 text-yellow-300" />
-                    </div>
+                    </motion.div>
                     <div className="flex-1">
                       <h3 className="text-xl font-black uppercase mb-2 text-black">Documentation</h3>
                       <p className="text-sm font-bold text-black/70 mb-4">
                         Learn about pNodes and pRPC setup
                       </p>
-                      <span className="text-black text-sm font-black uppercase flex items-center">
+                      <motion.span 
+                        className="text-black text-sm font-black uppercase flex items-center"
+                        whileHover={{ x: 4 }}
+                        transition={{ duration: 0.2 }}
+                      >
                         Read docs
                         <ArrowRight className="ml-2 h-5 w-5" />
-                      </span>
+                      </motion.span>
                     </div>
                   </div>
                 </CardContent>

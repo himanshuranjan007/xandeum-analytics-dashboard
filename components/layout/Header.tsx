@@ -62,23 +62,34 @@ export function Header() {
       <div className="container flex h-20 items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-3 group">
-          <div className="relative p-2 bg-xandeum-orange border-3 border-black shadow-brutal-sm hover:shadow-brutal transition-all hover:-translate-y-1">
+          <motion.div 
+            className="relative p-2 bg-xandeum-orange border-3 border-black shadow-brutal-sm"
+            whileHover={{ scale: 1.05, y: -2, boxShadow: "4px 4px 0px 0px rgba(0,0,0,1)" }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.2 }}
+          >
             <Image
               src="/xandeum-logo.png"
               alt="Xandeum"
               width={150}
               height={33}
-              className="relative h-8 w-auto"
+              className="relative h-8 w-auto transition-transform duration-300"
               priority
             />
-          </div>
+          </motion.div>
           {proxyStatus === 'online' && (
             <motion.div
               className="px-2 py-1 bg-green-400 border-2 border-black shadow-brutal-sm"
               animate={{ y: [-1, 1, -1] }}
-              transition={{ repeat: Infinity, duration: 2 }}
+              transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
+              whileHover={{ scale: 1.1 }}
             >
-              <Activity className="h-3 w-3 text-black" />
+              <motion.div
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ repeat: Infinity, duration: 1.5 }}
+              >
+                <Activity className="h-3 w-3 text-black" />
+              </motion.div>
             </motion.div>
           )}
         </Link>
@@ -91,15 +102,21 @@ export function Header() {
               <Link key={item.href} href={item.href}>
                 <motion.div
                   className={cn(
-                    'relative flex items-center space-x-2 px-4 py-2 text-sm font-bold uppercase tracking-wide border-3 border-black transition-all',
+                    'relative flex items-center space-x-2 px-4 py-2 text-sm font-bold uppercase tracking-wide border-3 border-black transition-all duration-300',
                     isActive
                       ? 'bg-xandeum-orange text-black shadow-brutal'
-                      : 'bg-white dark:bg-gray-900 text-black dark:text-white shadow-brutal-sm hover:shadow-brutal hover:-translate-y-1'
+                      : 'bg-white dark:bg-gray-900 text-black dark:text-white shadow-brutal-sm hover:shadow-brutal'
                   )}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ y: 0 }}
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ y: 0, scale: 0.98 }}
+                  transition={{ duration: 0.2 }}
                 >
-                  <item.icon className="h-4 w-4" />
+                  <motion.div
+                    animate={isActive ? { rotate: [0, 5, -5, 0] } : {}}
+                    transition={{ duration: 0.5 }}
+                  >
+                    <item.icon className="h-4 w-4" />
+                  </motion.div>
                   <span>{item.label}</span>
                 </motion.div>
               </Link>
