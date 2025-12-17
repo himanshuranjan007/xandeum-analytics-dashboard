@@ -3,25 +3,29 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+  'inline-flex items-center border-2 border-black px-3 py-1 text-xs font-bold uppercase tracking-wide shadow-brutal-sm transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none',
   {
     variants: {
       variant: {
         default:
-          'border-transparent bg-primary text-primary-foreground hover:bg-primary/80',
+          'bg-xandeum-orange text-black',
         secondary:
-          'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80',
+          'bg-xandeum-purple text-white',
         destructive:
-          'border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80',
-        outline: 'text-foreground',
+          'bg-red-500 text-white',
+        outline: 'bg-white dark:bg-gray-900 text-foreground',
         online:
-          'border-transparent bg-green-500/20 text-green-500 border-green-500/30',
+          'bg-green-400 text-black border-black',
         degraded:
-          'border-transparent bg-yellow-500/20 text-yellow-500 border-yellow-500/30',
+          'bg-yellow-400 text-black border-black',
         offline:
-          'border-transparent bg-red-500/20 text-red-500 border-red-500/30',
+          'bg-red-400 text-white border-black',
         version:
-          'border-transparent bg-blue-500/20 text-blue-500 border-blue-500/30',
+          'bg-blue-400 text-black border-black',
+        success:
+          'bg-green-300 text-black border-black',
+        warning:
+          'bg-yellow-300 text-black border-black',
       },
     },
     defaultVariants: {

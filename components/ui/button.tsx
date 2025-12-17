@@ -4,27 +4,31 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center whitespace-nowrap text-sm font-bold uppercase tracking-wide border-3 border-black shadow-brutal transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-0 disabled:pointer-events-none disabled:opacity-50 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-none',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        default: 'bg-xandeum-orange text-black hover:bg-xandeum-orange/90',
         destructive:
-          'bg-destructive text-destructive-foreground hover:bg-destructive/90',
+          'bg-red-500 text-white hover:bg-red-600 border-black',
         outline:
-          'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
+          'border-3 border-black bg-white hover:bg-gray-100 text-black dark:bg-gray-900 dark:hover:bg-gray-800 dark:text-white',
         secondary:
-          'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
-        link: 'text-primary underline-offset-4 hover:underline',
+          'bg-xandeum-purple text-white hover:bg-xandeum-purple/90 border-black',
+        ghost: 'border-0 shadow-none hover:bg-gray-200 dark:hover:bg-gray-800 hover:shadow-none hover:translate-x-0 hover:translate-y-0',
+        link: 'text-primary underline-offset-4 hover:underline border-0 shadow-none hover:shadow-none hover:translate-x-0 hover:translate-y-0',
         xandeum:
-          'bg-gradient-to-r from-xandeum-500 to-xandeum-600 text-white hover:from-xandeum-600 hover:to-xandeum-700 shadow-lg shadow-xandeum-500/25',
+          'bg-gradient-to-r from-xandeum-orange to-xandeum-purple text-black font-black border-black shadow-brutal-orange hover:shadow-brutal',
+        success:
+          'bg-green-400 text-black hover:bg-green-500 border-black',
+        warning:
+          'bg-yellow-400 text-black hover:bg-yellow-500 border-black',
       },
       size: {
-        default: 'h-10 px-4 py-2',
-        sm: 'h-9 rounded-md px-3',
-        lg: 'h-11 rounded-md px-8',
-        icon: 'h-10 w-10',
+        default: 'h-12 px-6 py-3',
+        sm: 'h-10 px-4 py-2 text-xs',
+        lg: 'h-14 px-10 py-4 text-base',
+        icon: 'h-12 w-12',
       },
     },
     defaultVariants: {

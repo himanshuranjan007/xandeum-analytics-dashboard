@@ -4,50 +4,51 @@
 
 @layer base {
   :root {
-    /* Light mode - Xandeum branded */
-    --background: 220 30% 98%;
-    --foreground: 220 50% 13%;
+    /* Neobrutalism Light mode - Bold and vibrant */
+    --background: 45 100% 96%;
+    --foreground: 0 0% 5%;
     --card: 0 0% 100%;
-    --card-foreground: 220 50% 13%;
+    --card-foreground: 0 0% 5%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 50% 13%;
-    --primary: 24 90% 54%;
+    --popover-foreground: 0 0% 5%;
+    --primary: 24 95% 53%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 30% 94%;
-    --secondary-foreground: 220 50% 13%;
-    --muted: 220 25% 92%;
-    --muted-foreground: 220 15% 45%;
-    --accent: 314 45% 25%;
+    --secondary: 280 50% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 90%;
+    --muted-foreground: 215 16% 35%;
+    --accent: 314 60% 50%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --destructive: 0 90% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 20% 88%;
-    --input: 220 20% 88%;
-    --ring: 24 90% 54%;
-    --radius: 0.75rem;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 24 95% 53%;
+    --radius: 0rem; /* No rounded corners for neobrutalism */
   }
 
   .dark {
-    /* Dark mode - Xandeum branded with #0A1039 base */
-    --background: 232 70% 8%;
-    --foreground: 220 20% 95%;
-    --card: 232 60% 10%;
-    --card-foreground: 220 20% 95%;
-    --popover: 232 60% 10%;
-    --popover-foreground: 220 20% 95%;
-    --primary: 24 90% 54%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 232 45% 16%;
-    --secondary-foreground: 220 20% 95%;
-    --muted: 232 40% 18%;
-    --muted-foreground: 220 15% 60%;
-    --accent: 314 45% 35%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62% 35%;
+    /* Neobrutalism Dark mode - Bold with strong contrast */
+    --background: 240 10% 10%;
+    --foreground: 0 0% 98%;
+    --card: 240 8% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 8% 15%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 280 50% 60%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 240 6% 20%;
+    --muted-foreground: 240 5% 70%;
+    --accent: 314 60% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 90% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 232 35% 20%;
-    --input: 232 35% 20%;
-    --ring: 24 90% 54%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 24 95% 53%;
+    --radius: 0rem;
   }
 }
 
@@ -71,61 +72,97 @@
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* Custom scrollbar */
+  /* Neobrutalism button */
+  .btn-brutal {
+    @apply border-3 border-black font-bold uppercase tracking-wide shadow-brutal 
+           transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm
+           active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+  }
+
+  /* Neobrutalism card */
+  .card-brutal {
+    @apply border-4 border-black shadow-brutal-lg bg-white dark:bg-gray-900 
+           transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal;
+  }
+
+  /* Neobrutalism input */
+  .input-brutal {
+    @apply border-3 border-black shadow-brutal-sm focus:shadow-brutal 
+           transition-all focus:translate-x-[1px] focus:translate-y-[1px];
+  }
+
+  /* Custom scrollbar - Brutal style */
   .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
-    @apply bg-muted rounded-full;
+    @apply bg-muted border-2 border-black;
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-muted-foreground/30 rounded-full hover:bg-muted-foreground/50;
+    @apply bg-xandeum-orange border-2 border-black hover:bg-xandeum-orange/80;
   }
 
-  /* Glass effect */
-  .glass {
-    @apply bg-background/80 backdrop-blur-lg border border-border/50;
+  /* Bold gradient text - Neobrutalism */
+  .gradient-text-brutal {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-xandeum-orange via-xandeum-purple to-xandeum-blue
+           font-black text-stroke;
   }
 
-  /* Gradient text - Xandeum branded */
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-xandeum-orange to-xandeum-purple;
+  /* Text stroke effect */
+  .text-stroke {
+    -webkit-text-stroke: 1px black;
+    text-stroke: 1px black;
   }
 
-  /* Glow effect - Xandeum orange */
-  .glow {
-    box-shadow: 0 0 20px rgba(243, 119, 31, 0.3);
-  }
-
-  .glow-sm {
-    box-shadow: 0 0 10px rgba(243, 119, 31, 0.2);
-  }
-
-  .glow-purple {
-    box-shadow: 0 0 20px rgba(93, 37, 84, 0.3);
-  }
-
-  /* Grid background pattern */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  /* Dot grid background - More aggressive */
+  .bg-dots-brutal {
+    background-image: radial-gradient(circle, black 1.5px, transparent 1.5px);
     background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
   }
 
-  /* Hero gradient - Xandeum branded */
-  .hero-gradient {
-    background:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(243, 119, 31, 0.12), transparent),
-      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(93, 37, 84, 0.08), transparent);
+  /* Striped background */
+  .bg-stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.05) 10px,
+      rgba(0, 0, 0, 0.05) 20px
+    );
   }
 
-  /* Card hover - Xandeum branded */
-  .card-hover {
-    @apply transition-all duration-300 hover:shadow-lg hover:shadow-xandeum-orange/10 hover:border-xandeum-orange/30;
+  /* Bold hero gradient - Neobrutalism style */
+  .hero-gradient-brutal {
+    background: 
+      linear-gradient(135deg, #fef3c7 0%, #fde047 25%, #fb923c 50%, #f97316 75%, #f43f5e 100%);
+  }
+
+  /* Card hover - Bold effect */
+  .card-hover-brutal {
+    @apply transition-all duration-200 hover:translate-x-[-4px] hover:translate-y-[-4px] 
+           hover:shadow-brutal-xl border-4 border-black;
+  }
+
+  /* Neon glow effect */
+  .glow-brutal {
+    box-shadow: 0 0 30px currentColor, 0 0 60px currentColor;
+  }
+
+  /* Bold borders */
+  .border-brutal {
+    @apply border-4 border-black;
+  }
+
+  .border-brutal-orange {
+    @apply border-4 border-xandeum-orange;
+  }
+
+  .border-brutal-purple {
+    @apply border-4 border-xandeum-purple;
   }
 }
 

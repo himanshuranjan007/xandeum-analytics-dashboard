@@ -166,21 +166,26 @@ export default function DashboardPage() {
         </motion.div>
       )}
 
-      {/* HERO SECTION - Two columns layout */}
-      <section className="relative min-h-[80vh] lg:min-h-[90vh] overflow-hidden py-8 lg:py-12">
-        {/* Background gradient */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-xandeum-dark via-[#050a1a] to-background" />
+      {/* HERO SECTION - Neobrutalism Style */}
+      <section className="relative min-h-[80vh] lg:min-h-[90vh] overflow-hidden py-8 lg:py-12 bg-gradient-to-br from-yellow-200 via-orange-200 to-pink-200 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+        {/* Dot pattern background */}
+        <div className="absolute inset-0 -z-10 bg-dots-brutal opacity-20" />
 
-        {/* Animated orbs */}
+        {/* Bold geometric shapes */}
         <motion.div
-          className="absolute top-20 left-10 w-[400px] h-[400px] bg-xandeum-orange/10 rounded-full blur-[120px]"
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 8, repeat: Infinity }}
+          className="absolute top-20 left-10 w-[200px] h-[200px] bg-xandeum-orange border-4 border-black shadow-brutal-xl"
+          animate={{ rotate: [0, 360] }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         />
         <motion.div
-          className="absolute bottom-20 right-10 w-[300px] h-[300px] bg-xandeum-purple/20 rounded-full blur-[100px]"
-          animate={{ scale: [1.2, 1, 1.2], opacity: [0.4, 0.2, 0.4] }}
-          transition={{ duration: 10, repeat: Infinity }}
+          className="absolute bottom-20 right-10 w-[150px] h-[150px] bg-xandeum-purple border-4 border-black shadow-brutal-lg"
+          animate={{ rotate: [360, 0] }}
+          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+        />
+        <motion.div
+          className="absolute top-1/2 right-1/4 w-[100px] h-[100px] bg-green-400 border-4 border-black shadow-brutal"
+          animate={{ y: [-20, 20, -20] }}
+          transition={{ duration: 5, repeat: Infinity }}
         />
 
         <div className="container relative z-10 h-full">
@@ -194,63 +199,73 @@ export default function DashboardPage() {
             >
               {/* Branding */}
               <div className="flex items-center gap-3 mb-6">
-                <Image src="/favicon.png" alt="Xandeum" width={48} height={48} className="drop-shadow-lg" />
+                <Image src="/favicon.png" alt="Xandeum" width={48} height={48} className="border-4 border-black shadow-brutal" />
                 <motion.div
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/20 border border-green-500/30"
-                  animate={{ scale: [1, 1.02, 1] }}
+                  className="flex items-center gap-2 px-4 py-2 bg-green-400 border-3 border-black shadow-brutal-sm"
+                  animate={{ y: [-2, 2, -2] }}
                   transition={{ repeat: Infinity, duration: 2 }}
                 >
-                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  <span className="text-xs font-medium text-green-400">LIVE</span>
+                  <span className="w-3 h-3 bg-black animate-pulse" />
+                  <span className="text-sm font-black uppercase tracking-wider text-black">LIVE</span>
                 </motion.div>
               </div>
 
               {/* Title */}
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
-                <span className="text-white">Xandeum</span>{' '}
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-xandeum-orange via-orange-400 to-yellow-500">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter mb-6 leading-none">
+                <span className="inline-block bg-white dark:bg-black text-black dark:text-white px-4 py-2 border-4 border-black shadow-brutal-lg transform -rotate-1">
+                  Xandeum
+                </span>
+                <br />
+                <span className="inline-block bg-xandeum-orange text-black px-4 py-2 border-4 border-black shadow-brutal-orange transform rotate-1 mt-4">
                   pNodes
                 </span>
               </h1>
 
-              <p className="text-lg text-white/60 mb-8 max-w-lg">
-                Global decentralized storage network powering the future of Web3
+              <p className="text-xl md:text-2xl font-bold text-black dark:text-white mb-8 max-w-lg uppercase tracking-wide">
+                Global decentralized storage network 🚀
               </p>
 
               {/* Buttons */}
               <div className="flex flex-wrap items-center gap-4 mb-10">
                 <Link href="/nodes">
-                  <Button size="lg" className="bg-gradient-to-r from-xandeum-orange to-orange-500 hover:from-xandeum-orange/90 hover:to-orange-500/90 shadow-lg shadow-xandeum-orange/25 text-white font-semibold">
+                  <Button variant="xandeum" size="lg">
                     <Server className="mr-2 h-5 w-5" />
-                    Explore All Nodes
+                    Explore Nodes
                   </Button>
                 </Link>
                 <Link href="/compare">
-                  <Button variant="outline" size="lg" className="border-white/20 hover:bg-white/10 text-white">
+                  <Button variant="outline" size="lg">
                     Compare Nodes
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
               </div>
 
-              {/* Stats Row */}
-              <div className="flex items-center gap-6 lg:gap-8 p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm w-fit">
-                <div className="text-center">
-                  <p className="text-3xl lg:text-4xl font-bold text-white">{totalNodes}</p>
-                  <p className="text-xs lg:text-sm text-white/50">Total Nodes</p>
-                </div>
-                <div className="w-px h-12 bg-white/10" />
-                <div className="text-center">
-                  <p className="text-3xl lg:text-4xl font-bold text-green-500">{onlineNodes}</p>
-                  <p className="text-xs lg:text-sm text-white/50">Online</p>
-                </div>
-                <div className="w-px h-12 bg-white/10" />
-                <div className="text-center">
-                  <p className="text-3xl lg:text-4xl font-bold text-xandeum-orange">
+              {/* Stats Row - Neobrutalism Cards */}
+              <div className="flex flex-wrap items-center gap-4">
+                <motion.div 
+                  className="p-4 bg-white dark:bg-gray-900 border-4 border-black shadow-brutal"
+                  whileHover={{ y: -4, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+                >
+                  <p className="text-4xl font-black text-black dark:text-white">{totalNodes}</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">Total Nodes</p>
+                </motion.div>
+                <motion.div 
+                  className="p-4 bg-green-400 border-4 border-black shadow-brutal-green"
+                  whileHover={{ y: -4, boxShadow: "8px 8px 0px 0px #22c55e" }}
+                >
+                  <p className="text-4xl font-black text-black">{onlineNodes}</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-black/70">Online</p>
+                </motion.div>
+                <motion.div 
+                  className="p-4 bg-xandeum-orange border-4 border-black shadow-brutal-orange"
+                  whileHover={{ y: -4, boxShadow: "8px 8px 0px 0px #F3771F" }}
+                >
+                  <p className="text-4xl font-black text-black">
                     {totalNodes > 0 ? Math.round((onlineNodes / totalNodes) * 100) : 0}%
                   </p>
-                  <p className="text-xs lg:text-sm text-white/50">Uptime</p>
-                </div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-black/70">Uptime</p>
+                </motion.div>
               </div>
             </motion.div>
 
@@ -261,7 +276,7 @@ export default function DashboardPage() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="flex items-center justify-center"
             >
-              <div className="relative w-full max-w-[500px] aspect-square rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-800/50 backdrop-blur-sm shadow-2xl shadow-black/50">
+              <div className="relative w-full max-w-[500px] aspect-square border-4 border-black shadow-brutal-xl bg-white dark:bg-black overflow-hidden">
                 {/* Globe */}
                 <div className="absolute inset-0">
                   {nodesData?.nodes && nodesData.nodes.length > 0 ? (
@@ -274,77 +289,81 @@ export default function DashboardPage() {
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <Globe2 className="h-20 w-20 text-xandeum-orange/30 animate-pulse" />
+                      <Globe2 className="h-20 w-20 text-xandeum-orange animate-spin" />
                     </div>
                   )}
                 </div>
 
                 {/* Expand button */}
                 <Button
-                  variant="ghost"
+                  variant="warning"
                   size="sm"
-                  className="absolute top-3 right-3 h-9 px-3 rounded-lg bg-black/50 hover:bg-black/70 text-white/70 hover:text-white backdrop-blur-sm border border-white/10"
+                  className="absolute top-4 right-4"
                   onClick={() => setIsMapModalOpen(true)}
                 >
                   <Maximize2 className="h-4 w-4 mr-2" />
-                  Expand
+                  EXPAND
                 </Button>
 
                 {/* Label */}
-                <div className="absolute bottom-3 left-3 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/10">
-                  <MapPin className="h-3.5 w-3.5 text-xandeum-orange" />
-                  <span className="text-sm text-white/80">Global Network</span>
+                <div className="absolute bottom-4 left-4 px-4 py-2 bg-xandeum-orange border-3 border-black shadow-brutal">
+                  <div className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-black" />
+                    <span className="text-sm font-black uppercase text-black">Global Network</span>
+                  </div>
                 </div>
               </div>
             </motion.div>
           </div>
 
-          {/* Scroll indicator - Mobile centered, Desktop bottom-center */}
+          {/* Scroll indicator - Neobrutalism style */}
           <motion.div
-            className="absolute bottom-4 left-1/2 -translate-x-1/2 lg:bottom-8"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2"
             animate={{ y: [0, 10, 0] }}
             transition={{ repeat: Infinity, duration: 2 }}
           >
-            <ChevronDown className="h-8 w-8 text-white/30" />
+            <div className="p-3 bg-yellow-300 border-3 border-black shadow-brutal">
+              <ChevronDown className="h-6 w-6 text-black" />
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* NODE TABLE - Primary Feature after Hero */}
-      <section className="container py-12">
+      <section className="container py-12 bg-white dark:bg-black">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <Card className="overflow-hidden">
-            <CardHeader className="pb-4">
+          <Card className="overflow-hidden bg-white dark:bg-gray-900">
+            <CardHeader className="pb-4 bg-gradient-to-r from-xandeum-orange via-xandeum-purple to-xandeum-blue border-b-4 border-black">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-gradient-to-br from-xandeum-orange to-orange-600 shadow-lg shadow-xandeum-orange/30">
-                    <TableIcon className="h-5 w-5 text-white" />
+                  <div className="p-3 bg-black border-3 border-white shadow-brutal">
+                    <TableIcon className="h-6 w-6 text-white" />
                   </div>
                   <div>
-                    <CardTitle className="text-xl flex items-center gap-2">
+                    <CardTitle className="text-2xl flex items-center gap-2 text-black">
                       All pNodes
                       <InfoTooltip term="pnodes" />
                     </CardTitle>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm font-bold text-black/70">
                       Select nodes to compare performance metrics
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" size="sm" onClick={exportToJSON} disabled={!nodesData?.nodes}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button variant="success" size="sm" onClick={exportToJSON} disabled={!nodesData?.nodes}>
                     <FileJson className="h-4 w-4 mr-1" />
                     JSON
                   </Button>
-                  <Button variant="outline" size="sm" onClick={exportToCSV} disabled={!nodesData?.nodes}>
+                  <Button variant="warning" size="sm" onClick={exportToCSV} disabled={!nodesData?.nodes}>
                     <FileSpreadsheet className="h-4 w-4 mr-1" />
                     CSV
                   </Button>
                   <Button
-                    variant="outline"
+                    variant="secondary"
                     size="sm"
                     onClick={handleRefresh}
                     disabled={isLoading}
@@ -694,7 +713,7 @@ export default function DashboardPage() {
           </motion.section>
         )}
 
-        {/* Quick Actions */}
+        {/* Quick Actions - Neobrutalism */}
         <motion.section
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -702,47 +721,57 @@ export default function DashboardPage() {
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
           <Link href="/nodes">
-            <Card className="group cursor-pointer h-full hover:shadow-xl hover:shadow-xandeum-orange/10 transition-all hover:border-xandeum-orange/50 bg-gradient-to-br from-background to-xandeum-orange/5">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-gradient-to-br from-xandeum-orange to-orange-500">
-                    <Server className="h-6 w-6 text-white" />
+            <motion.div
+              whileHover={{ y: -8, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+              className="cursor-pointer h-full"
+            >
+              <Card className="bg-xandeum-orange h-full">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="p-4 bg-black border-3 border-white shadow-brutal">
+                      <Server className="h-8 w-8 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-black uppercase mb-2 text-black">View All Nodes</h3>
+                      <p className="text-sm font-bold text-black/70 mb-4">
+                        Browse the complete list with filtering and search
+                      </p>
+                      <span className="text-black text-sm font-black uppercase flex items-center">
+                        Explore nodes
+                        <ArrowRight className="ml-2 h-5 w-5" />
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold mb-1">View All Nodes</h3>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Browse the complete list with filtering and search
-                    </p>
-                    <span className="text-xandeum-orange text-sm font-medium flex items-center">
-                      Explore nodes
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </motion.div>
           </Link>
 
           <Link href="/compare">
-            <Card className="group cursor-pointer h-full hover:shadow-xl hover:shadow-xandeum-purple/10 transition-all hover:border-xandeum-purple/50 bg-gradient-to-br from-background to-xandeum-purple/5">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-gradient-to-br from-xandeum-purple to-purple-500">
-                    <Activity className="h-6 w-6 text-white" />
+            <motion.div
+              whileHover={{ y: -8, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+              className="cursor-pointer h-full"
+            >
+              <Card className="bg-xandeum-purple h-full">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="p-4 bg-black border-3 border-white shadow-brutal">
+                      <Activity className="h-8 w-8 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-black uppercase mb-2 text-white">Compare Nodes</h3>
+                      <p className="text-sm font-bold text-white/80 mb-4">
+                        Compare performance metrics side by side
+                      </p>
+                      <span className="text-white text-sm font-black uppercase flex items-center">
+                        Start comparing
+                        <ArrowRight className="ml-2 h-5 w-5" />
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold mb-1">Compare Nodes</h3>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Compare performance metrics side by side
-                    </p>
-                    <span className="text-xandeum-purple text-sm font-medium flex items-center">
-                      Start comparing
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </motion.div>
           </Link>
 
           <a
@@ -750,25 +779,30 @@ export default function DashboardPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Card className="group cursor-pointer h-full hover:shadow-xl hover:shadow-xandeum-blue/10 transition-all hover:border-xandeum-blue/50 bg-gradient-to-br from-background to-xandeum-blue/5">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-gradient-to-br from-xandeum-blue to-blue-500">
-                    <Zap className="h-6 w-6 text-white" />
+            <motion.div
+              whileHover={{ y: -8, boxShadow: "8px 8px 0px 0px rgba(0,0,0,1)" }}
+              className="cursor-pointer h-full"
+            >
+              <Card className="bg-green-400 h-full">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="p-4 bg-black border-3 border-white shadow-brutal">
+                      <Zap className="h-8 w-8 text-yellow-300" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-black uppercase mb-2 text-black">Documentation</h3>
+                      <p className="text-sm font-bold text-black/70 mb-4">
+                        Learn about pNodes and pRPC setup
+                      </p>
+                      <span className="text-black text-sm font-black uppercase flex items-center">
+                        Read docs
+                        <ArrowRight className="ml-2 h-5 w-5" />
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold mb-1">Documentation</h3>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Learn about pNodes and pRPC setup
-                    </p>
-                    <span className="text-xandeum-blue text-sm font-medium flex items-center">
-                      Read docs
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </motion.div>
           </a>
         </motion.section>
       </div>

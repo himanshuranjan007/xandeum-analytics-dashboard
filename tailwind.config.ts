@@ -108,6 +108,25 @@ const config: Config = {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+        none: '0px', // Neobrutalism - sharp edges
+      },
+      boxShadow: {
+        // Neobrutalism shadows - bold and offset
+        'brutal-sm': '2px 2px 0px 0px rgba(0,0,0,1)',
+        'brutal': '4px 4px 0px 0px rgba(0,0,0,1)',
+        'brutal-lg': '6px 6px 0px 0px rgba(0,0,0,1)',
+        'brutal-xl': '8px 8px 0px 0px rgba(0,0,0,1)',
+        'brutal-orange': '4px 4px 0px 0px #F3771F',
+        'brutal-purple': '4px 4px 0px 0px #5D2554',
+        'brutal-blue': '4px 4px 0px 0px #1C3850',
+        'brutal-green': '4px 4px 0px 0px #22c55e',
+        'brutal-red': '4px 4px 0px 0px #ef4444',
+        'brutal-yellow': '4px 4px 0px 0px #eab308',
+      },
+      borderWidth: {
+        3: '3px',
+        4: '4px',
+        5: '5px',
       },
       fontFamily: {
         sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],

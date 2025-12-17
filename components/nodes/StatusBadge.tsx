@@ -38,8 +38,8 @@ export function StatusBadge({ status, showDot = true, size = 'md' }: StatusBadge
     >
       {showDot && (
         <motion.span
-          className={`mr-1.5 h-2 w-2 rounded-full ${config.dotColor}`}
-          animate={status === 'online' ? { scale: [1, 1.2, 1] } : {}}
+          className={`mr-2 h-3 w-3 ${config.dotColor} border-2 border-black`}
+          animate={status === 'online' ? { scale: [1, 1.3, 1], rotate: [0, 90, 0] } : {}}
           transition={{ repeat: Infinity, duration: 2 }}
         />
       )}
